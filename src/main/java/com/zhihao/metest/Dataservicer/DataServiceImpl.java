@@ -35,4 +35,16 @@ public class  DataServiceImpl implements DataService {
 
         return dataMapper.findAll();
     }
+
+    @Override
+    public List<Data> updata(Integer id) {
+        return dataMapper.updata(id);
+    }
+
+    @Override
+    public void UPdata(Data data) {
+        data.setUpdate_time(LocalDateTime.now());
+
+        dataMapper.UPdata(data);
+    }
 }

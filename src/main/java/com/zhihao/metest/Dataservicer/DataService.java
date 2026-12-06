@@ -13,4 +13,7 @@ public interface DataService {
 
      List<Data> findAll();
 
+     List<Data> updata(Integer id);
+
+     void UPdata(Data data);
 }

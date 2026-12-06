@@ -6,4 +6,10 @@ spring:
     username: root
     password: 531989008lvljx
     driver-class-name: com.mysql.cj.jdbc.Driver
-  map-underscore-to-camel-case: true
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+logging:
+      level:
+        com.zhihao.metest: debug
