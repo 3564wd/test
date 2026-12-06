@@ -4,11 +4,13 @@ import com.zhihao.metest.data.Data;       // 修正：使用完整包路径导�
 import com.zhihao.metest.data.Result;     // 修正：使用完整包路径导入
 import com.zhihao.metest.Dataservicer.DataService; // 修正：使用完整包路径导入
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Slf4j
 @RestController
 public class DataConterller { // 类名保持与你文件名一致（建议后续重命名为 DataController）
 
@@ -17,9 +19,9 @@ public class DataConterller { // 类名保持与你文件名一致（建议后�
 
     @RequestMapping("/Data")
     public Result list() {
-        System.out.println("感谢支持");
+        log.info("感谢支持");
         List<Data> data = dataService.findAll();
-        return Result.successs(data); // 注意：这里改为 success，若你原 Result 类写的是 successs 请保持一致
+        return Result.successs(data);
     }
     @DeleteMapping("/depts")
     public Result delete(Integer id)
@@ -33,5 +35,17 @@ public class DataConterller { // 类名保持与你文件名一致（建议后�
         dataService.insert(data);
         return Result.error();
     }
+    @GetMapping("/dept/{id}")
+    public Result getInfo(@PathVariable("id") Integer id)
+    {
+
+        return Result.successs(dataService.updata(id));
+    }
+    @PutMapping("/UPDATA")
+    public Result updata( @RequestBody Data data){
+        dataService.UPdata(data);
+        return Result.error();
+    }
 }
+
 

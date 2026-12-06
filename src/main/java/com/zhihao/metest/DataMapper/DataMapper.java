@@ -2,10 +2,7 @@ package com.zhihao.metest.DataMapper;
 
 
 import com.zhihao.metest.data.Data;
-import org.apache.ibatis.annotations.Delete;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 
@@ -18,4 +15,8 @@ public interface DataMapper {
       List<Data> findAll();
     @Insert(" insert into dept (name,create_time,update_time) values (#{name}, #{create_time}, #{update_time})")
     void insert(Data data);
+    @Select("Select*from dept where id = #{id}")
+    List<Data> updata(Integer id);
+    @Update("UPDATe dept set name = #{name}, update_time = #{update_time}  where id = #{id}")
+    void UPdata(Data data);
 }

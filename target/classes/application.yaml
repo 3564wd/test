@@ -1,9 +1,0 @@
-spring:
-  application:
-    name: metest
-  datasource:
-    url: jdbc:mysql://localhost:3306/titlies?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
-    username: root
-    password: 531989008lvljx
-    driver-class-name: com.mysql.cj.jdbc.Driver
-  map-underscore-to-camel-case: true
